@@ -1,0 +1,13 @@
+---
+config:
+  theme: default
+  look: handDrawn
+  layout: elk
+---
+flowchart LR
+    REQ["Requested"] -->|"Within limits"| BOOK["Booked"]
+    REQ -->|"Over trade limit"| PEND["Pending"]
+    REQ -->|"Over position limit"| REJ["Rejected"]
+    PEND -->|"Approved"| BOOK
+    PEND -->|"Timed out"| EXP["Expired"]
+    PEND -->|"Denied"| REJ

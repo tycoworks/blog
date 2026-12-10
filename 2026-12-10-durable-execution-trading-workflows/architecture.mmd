@@ -1,0 +1,12 @@
+---
+config:
+  theme: default
+  look: handDrawn
+  layout: elk
+---
+flowchart LR
+    UI["UI<br>(AG Grid)"] -->|"User actions"| RS["Durable Execution<br>(Restate)"]
+    RS -->|"Calls, with timers<br>and retries"| FN["Serverless Functions<br>(Floci)"]
+    FN -->|"Checks limits,<br>writes trades"| MZ[("Streaming Database<br>(Materialize)")]
+    MZ -->|"Views"| TS["GraphQL API<br>(tycostream)"]
+    TS -->|"Live updates"| UI

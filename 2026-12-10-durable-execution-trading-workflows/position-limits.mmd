@@ -1,0 +1,96 @@
+---
+title: "AAPL trades (position limit $500,000, trade limit $100,000)"
+config:
+  theme: default
+  look: handDrawn
+  layout: elk
+  flowchart:
+    wrappingWidth: 1200
+---
+flowchart LR
+%% After rendering at scale 2: trim blank bands to 24px, pad to 1568 wide, move the four black arrows up to the containers' mid-height, draw a purple arrow from each
+%% request up to its dashed place in the container, and redraw the title with "AAPL trades" in bold.
+    subgraph C1[" "]
+        direction TB
+        subgraph S1[" "]
+            direction TB
+            T10["$300,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T11["$150,000 · <b style='color:#b26a00'>Pending</b>"]:::req
+            T12["$150,000 · Pending"]:::spacer
+            T13["$150,000 · Pending"]:::spacer
+            T10 ~~~ T11 ~~~ T12 ~~~ T13
+        end
+        Q1["$150,000 · <b style='color:#777777'>Requested</b>"]
+        N1["<span style='font-size:13px'>Net position: $300,000<br>Available to buy: $200,000</span>"]:::note
+        D1["<span style='font-size:13px'>1. A $150,000 buy is requested.<br>It's within the amount<br>available to buy, but over the<br>trade limit, so it will be<br>pending approval.</span>"]:::note
+        S1 ~~~ Q1 ~~~ N1 ~~~ D1
+    end
+    subgraph C2[" "]
+        direction TB
+        subgraph S2[" "]
+            direction TB
+            T20["$300,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T21["$150,000 · <b style='color:#b26a00'>Pending</b>"]
+            T22["$50,000 · <b style='color:#2e7d32'>Booked</b>"]:::req
+            T23["$150,000 · Pending"]:::spacer
+            T20 ~~~ T21 ~~~ T22 ~~~ T23
+        end
+        Q2["$50,000 · <b style='color:#777777'>Requested</b>"]
+        N2["<span style='font-size:13px'>Net position: $300,000<br>Available to buy: $50,000</span>"]:::note
+        D2["<span style='font-size:13px'>2. A $50,000 buy is requested.<br>It's within the amount<br>available to buy, so it will be<br>booked.<br> </span>"]:::note
+        S2 ~~~ Q2 ~~~ N2 ~~~ D2
+    end
+    subgraph C3[" "]
+        direction TB
+        subgraph S3[" "]
+            direction TB
+            T30["$300,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T31["$150,000 · <b style='color:#b26a00'>Pending</b>"]
+            T32["$50,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T33["$50,000 · <b style='color:#c62828'>Rejected</b>"]:::req
+            T30 ~~~ T31 ~~~ T32 ~~~ T33
+        end
+        Q3["$50,000 · <b style='color:#777777'>Requested</b>"]
+        N3["<span style='font-size:13px'>Net position: $350,000<br>Available to buy: $0</span>"]:::note
+        D3["<span style='font-size:13px'>3. Another $50,000 buy is<br>requested. It's more than the<br>amount available to buy, so it<br>will be rejected.<br> </span>"]:::note
+        S3 ~~~ Q3 ~~~ N3 ~~~ D3
+    end
+    subgraph C4[" "]
+        direction TB
+        subgraph S4[" "]
+            direction TB
+            T40["$300,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T41["$150,000 · <b style='color:#777777'>Expired</b>"]:::req
+            T42["$50,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T43["$50,000 · <b style='color:#c62828'>Rejected</b>"]
+            T40 ~~~ T41 ~~~ T42 ~~~ T43
+        end
+        Q4["$150,000 · Requested"]:::spacer
+        N4["<span style='font-size:13px'>Net position: $350,000<br>Available to buy: $0</span>"]:::note
+        D4["<span style='font-size:13px'>4. Nobody approves the pending<br>trade in time, so it will<br>expire.<br> <br> </span>"]:::note
+        S4 ~~~ Q4 ~~~ N4 ~~~ D4
+    end
+    subgraph C5[" "]
+        direction TB
+        subgraph S5[" "]
+            direction TB
+            T50["$300,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T51["$150,000 · <b style='color:#777777'>Expired</b>"]
+            T52["$50,000 · <b style='color:#2e7d32'>Booked</b>"]
+            T53["$50,000 · <b style='color:#c62828'>Rejected</b>"]
+            T50 ~~~ T51 ~~~ T52 ~~~ T53
+        end
+        Q5["$150,000 · Requested"]:::spacer
+        N5["<span style='font-size:13px'>Net position: $350,000<br>Available to buy: $150,000</span>"]:::note
+        D5["<span style='font-size:13px'>5. With that trade expired, its<br>$150,000 is available to buy<br>again.<br> <br> </span>"]:::note
+        S5 ~~~ Q5 ~~~ N5 ~~~ D5
+    end
+    C1 --> C2 --> C3 --> C4 --> C5
+    classDef note fill:none,stroke:none
+    classDef spacer fill:none,stroke:none,color:#ffffff00
+    classDef req stroke-dasharray:6 4
+    style C1 fill:none,stroke:none
+    style C2 fill:none,stroke:none
+    style C3 fill:none,stroke:none
+    style C4 fill:none,stroke:none
+    style C5 fill:none,stroke:none

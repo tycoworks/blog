@@ -2,13 +2,23 @@
 
 ## LinkedIn
 
-Building distributed systems is tough. Alongside the business logic, you have to handle race conditions, retries, crashes, and partial failures, which can be really hard to trace and debug. And such issues hit hardest in financial markets, where there's heavy regulation and real money on the line.
+Building distributed systems is tough. You have to handle race conditions, retries, and partial failures, which can be a nightmare to trace and debug. And it's even worse in financial markets, where bugs like these can quickly cost real money.
 
-New 'durable execution' platforms like Temporal, Restate, and DBOS now promise to make this a lot easier. So I was wondering, what can they really do, and do they live up to this promise?
+'Durable execution' platforms like @Temporal, @Restate, and @DBOS promise to take care of a lot of this for you. So I wondered, could they power trading workflows?
 
-To find out, I used Restate and Materialize to add trade booking to the positions app from my earlier experiments. Check out the links below to see how it went.
+To find out, I used Restate and @Materialize to add trade booking to the positions app from my earlier experiments. The blog post and code are in the comments, if you want to see how it went.
 
-If you're building mission-critical workflows with durable execution, I'd love to hear how it's going!
+If you're using durable execution in production, I'd love to hear how it's going.
+
+### First comment
 
 Blog post: https://tycoworks.substack.com/p/durable-execution-trading-workflows  
 GitHub: https://github.com/tycoworks/positions-app
+
+## X
+
+Durable execution platforms promise to handle retries, crashes, and race conditions for you. But can they power trading workflows?
+
+I used @restatedev and @MaterializeInc to add trade booking to my positions app, to find out.
+
+https://tycoworks.substack.com/p/durable-execution-trading-workflows

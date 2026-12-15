@@ -2,9 +2,9 @@
 
 ## LinkedIn
 
-Building distributed systems is tough. You have to handle race conditions, retries, and partial failures, which can be a nightmare to trace and debug. And it's even worse in financial markets, where bugs like these can quickly cost real money.
+Building distributed systems is tough. You have to handle race conditions, retries, and partial failures, which can be a nightmare to trace and debug.
 
-'Durable execution' platforms like @Temporal, @Restate, and @DBOS promise to take care of a lot of this for you. So I wondered, could they power trading workflows?
+'Durable execution' platforms like @Temporal, @Restate, and @DBOS promise to take care of a lot of this for you. So I wondered, could they handle the demands of financial markets?
 
 To find out, I used Restate and @Materialize to add trade booking to the positions app from my earlier experiments. The blog post and code are in the comments, if you want to see how it went.
 
